@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chris VanEron | Independent App Studio &amp; Senior Software Engineer</title>
+  <meta name="description" content="Portfolio of Christopher VanEron, a New York Senior Software Engineer and independent app maker behind AI Daily Dose, PostBud, Muuz, Place That Pic, Pocket Deck, Compati, Up-Set, and OurStops.">
+  <link rel="canonical" href="https://chrisvaneron.com/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chrisvaneron.com/">
+  <meta property="og:title" content="Chris VanEron | Distributed Systems by Day, Tactile Apps by Night">
+  <meta property="og:description" content="Explore 8 independent iOS and cross-platform apps alongside 10 years of distributed systems engineering.">
+  <meta property="og:image" content="https://chrisvaneron.com/assets/icons/aidd.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F4EFE6">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141210'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23F4EFE6'%3Ecv%3C/text%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top Studio Navigation -->
+  <header class="masthead" id="top">
+    <div class="container masthead-inner">
+      <a href="#top" class="brand" aria-label="Chris VanEron Home">
+        <span class="brand-mark" aria-hidden="true">cv</span>
+        <span class="brand-copy">
+          <span class="brand-name">Chris VanEron</span>
+          <span class="brand-domain">chrisvaneron.com</span>
+        </span>
+      </a>
+
+      <div class="masthead-status" aria-label="Location and current New York time">
+        <span class="status-pulse" aria-hidden="true"></span>
+        <span>New York, NY</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <time id="ny-clock">--:-- EST</time>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#stage">Stage</a>
+        <a href="#collection">All 8 Apps</a>
+        <a href="#experience">Career</a>
+        <a href="#contact" class="nav-cta">Say Hello</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Intro -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-lead">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Independent App Studio &amp; Systems Engineering
+          </p>
+          <h1>
+            Distributed systems by day.<br>
+            <em>Tactile apps</em> by night.
+          </h1>
+        </div>
+
+        <div class="hero-aside">
+          <p class="hero-bio">
+            I'm Chris VanEron, a Senior Software Engineer in New York with 10 years building event-driven backends and full-stack platforms. Outside the day job, I design, engineer, and ship consumer apps from first sketch to App Store.
+          </p>
+          <div class="hero-metrics" aria-label="Portfolio summary">
+            <div class="metric">
+              <span class="metric-num">08</span>
+              <span class="metric-label">Apps Built</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num">05</span>
+              <span class="metric-label">Live on Store</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num">03</span>
+              <span class="metric-label">Launching Soon</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num">10y</span>
+              <span class="metric-label">Prod Systems</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Centerpiece: Interactive Chromatic Showcase Stage -->
+    <section class="stage-section" id="stage" aria-label="Interactive App Showcase">
+      <div class="container">
+        <!-- Tactile 8-App Cartridge Dock -->
+        <div class="dock-shell">
+          <div class="dock-header">
+            <div class="dock-title-group">
+              <span class="mono-label">SELECT AN APP TO TRANSFORM THE STAGE</span>
+              <span class="dock-kbd-hint">Keys <kbd>1</kbd>-<kbd>8</kbd> or <kbd>&larr;</kbd> <kbd>&rarr;</kbd></span>
+            </div>
+            <div class="dock-transport" aria-label="App navigation controls">
+              <button type="button" class="transport-btn" id="btn-prev" aria-label="Previous app">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="transport-counter" id="stage-counter">01 / 08</span>
+              <button type="button" class="transport-btn" id="btn-next" aria-label="Next app">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cartridge-rail" id="cartridge-rail" role="tablist" aria-label="Apps selector">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Morphing Studio Stage -->
+        <div class="studio-stage" id="studio-stage" data-app="aidd">
+          <div class="stage-pattern" id="stage-pattern" aria-hidden="true"></div>
+          <div class="stage-glow stage-glow-a" aria-hidden="true"></div>
+          <div class="stage-glow stage-glow-b" aria-hidden="true"></div>
+
+          <div class="stage-content">
+            <!-- Left Info Column -->
+            <div class="stage-info">
+              <div class="stage-top-meta">
+                <img id="stage-icon" class="stage-app-icon" src="assets/icons/aidd.png" alt="" width="64" height="64">
+                <div class="stage-meta-stack">
+                  <div class="stage-badges">
+                    <span class="stage-catalog" id="stage-catalog">APP 01</span>
+                    <span class="stage-status" id="stage-status">
+                      <span class="stage-status-dot" aria-hidden="true"></span>
+                      <span id="stage-status-text">Live on App Store</span>
+                    </span>
+                  </div>
+                  <div class="stage-platforms" id="stage-platforms"></div>
+                </div>
+              </div>
+
+              <h2 class="stage-title" id="stage-title">AI Daily Dose</h2>
+              <p class="stage-tagline" id="stage-tagline">Your favorite photos, reimagined every morning.</p>
+
+              <!-- Tactile Mode Switch: Product vs Under the Hood -->
+              <div class="mode-switch" role="tablist" aria-label="App detail view mode">
+                <button type="button" class="mode-tab is-active" id="tab-product" role="tab" aria-selected="true" data-mode="product">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>
+                  Product View
+                </button>
+                <button type="button" class="mode-tab" id="tab-tech" role="tab" aria-selected="false" data-mode="tech">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  Under the Hood
+                </button>
+              </div>
+
+              <!-- Product Panel -->
+              <div class="stage-panel" id="panel-product">
+                <p class="stage-desc" id="stage-desc"></p>
+                <ul class="stage-highlights" id="stage-highlights"></ul>
+              </div>
+
+              <!-- Architecture Panel -->
+              <div class="stage-panel is-hidden" id="panel-tech">
+                <div class="arch-grid" id="stage-arch"></div>
+                <div class="tech-pills" id="stage-tech-pills"></div>
+              </div>
+
+              <!-- Links / CTAs -->
+              <div class="stage-actions" id="stage-actions"></div>
+            </div>
+
+            <!-- Right Interactive Hardware Column -->
+            <div class="stage-visual">
+              <div class="device-orbit" id="device-orbit">
+                <div class="device-mount" id="device-mount" data-frame="phone">
+                  <div class="device-sheen" aria-hidden="true"></div>
+
+                  <!-- Image Screen Mode -->
+                  <div class="device-screen-wrap" id="device-image-wrap">
+                    <img id="stage-screen-img" class="device-screen-img" src="assets/screens/aidd-1.jpg" alt="App screenshot" loading="eager">
+                  </div>
+
+                  <!-- Interactive Prototype Screen Mode (PostBud 3.0 live preview) -->
+                  <div class="postbud-sim is-hidden" id="postbud-sim" data-scheme="dark" data-bud="blue" aria-label="Interactive PostBud 3.0 preview">
+                    <div class="pb-statusbar">
+                      <span>9:41</span>
+                      <button type="button" class="pb-scheme-toggle" id="pb-scheme-btn" title="Toggle Light or Dark mode">Dark</button>
+                    </div>
+
+                    <!-- Tab 0: Editor Deck -->
+                    <div class="pb-view" id="pb-view-editor">
+                      <div class="pb-nav-bar">
+                        <span class="pb-title">East River Ferry</span>
+                        <span class="pb-save-pill">Save</span>
+                      </div>
+
+                      <div class="pb-player">
+                        <img src="assets/screens/postbud-frame.jpg" alt="East River Ferry video cut with captions" class="pb-video-frame">
+                        <span class="pb-badge-ondevice">100% On-Device</span>
+                        <span class="pb-caption-pill" id="pb-caption-indicator">Captions On</span>
+                      </div>
+
+                      <div class="pb-scrubber">
+                        <span class="pb-time">0:08</span>
+                        <div class="pb-track"><div class="pb-track-fill" id="pb-track-fill"></div></div>
+                        <span class="pb-time" id="pb-duration">0:34</span>
+                      </div>
+
+                      <div class="pb-presets" role="group" aria-label="Target video length">
+                        <button type="button" class="pb-chip is-active" data-preset="auto" data-dur="0:34" data-clips="6">Auto</button>
+                        <button type="button" class="pb-chip" data-preset="30s" data-dur="0:30" data-clips="5">30s</button>
+                        <button type="button" class="pb-chip" data-preset="60s" data-dur="0:58" data-clips="9">60s</button>
+                        <button type="button" class="pb-chip" data-preset="90s" data-dur="1:26" data-clips="12">90s</button>
+                        <button type="button" class="pb-chip is-accent" id="pb-captions-btn" aria-pressed="true">CC</button>
+                      </div>
+
+                      <div class="pb-beats-meta">
+                        <span id="pb-beats-count">6 clips in cut</span>
+                        <span class="pb-accent-text">2 unused moments</span>
+                      </div>
+                    </div>
+
+                    <!-- Tab 1: Home & Recent Days -->
+                    <div class="pb-view is-hidden" id="pb-view-home">
+                      <div class="pb-home-head">
+                        <div class="pb-home-brand">
+                          <img id="pb-home-bud" src="assets/icons/bud-blue.png" alt="Bud icon" width="26" height="26">
+                          <span>PostBud</span>
+                        </div>
+                        <span class="pb-new-pill">+ New video</span>
+                      </div>
+                      <p class="pb-home-sub">Drop in clips. Walk away with a cut.</p>
+
+                      <div class="pb-section-lbl">Recent days</div>
+                      <div class="pb-days-row">
+                        <div class="pb-day-card">
+                          <span class="pb-day-date">Saturday</span>
+                          <span class="pb-day-meta">14 clips · 1 tap</span>
+                        </div>
+                        <div class="pb-day-card">
+                          <span class="pb-day-date">Brooklyn Walk</span>
+                          <span class="pb-day-meta">9 clips · 1 tap</span>
+                        </div>
+                      </div>
+
+                      <div class="pb-section-lbl">Videos</div>
+                      <div class="pb-proj-card">
+                        <img src="assets/screens/postbud-frame.jpg" alt="" class="pb-proj-thumb">
+                        <div class="pb-proj-info">
+                          <strong>East River Ferry</strong>
+                          <span>0:34 · Ready to save</span>
+                        </div>
+                      </div>
+
+                      <div class="pb-forever-bar">
+                        <span>Zero uploads · No account</span>
+                        <strong>$9.99 once</strong>
+                      </div>
+                    </div>
+
+                    <!-- Tab 2: Bud & App Icons -->
+                    <div class="pb-view is-hidden" id="pb-view-themes">
+                      <div class="pb-theme-head">
+                        <img id="pb-theme-bud" src="assets/icons/bud-blue.png" alt="Selected Bud icon" width="32" height="32">
+                        <div>
+                          <strong>Bud &amp; App Icon</strong>
+                          <span>Syncs Bud and your Home Screen</span>
+                        </div>
+                      </div>
+
+                      <div class="pb-color-grid" id="pb-color-grid">
+                        <button type="button" class="pb-color-opt is-active" data-bud="blue">
+                          <img src="assets/icons/bud-blue.png" alt="Blue Bud">
+                          <span>Blue</span>
+                        </button>
+                        <button type="button" class="pb-color-opt" data-bud="mint">
+                          <img src="assets/icons/bud-mint.png" alt="Mint Bud">
+                          <span>Mint</span>
+                        </button>
+                        <button type="button" class="pb-color-opt" data-bud="lavender">
+                          <img src="assets/icons/bud-lavender.png" alt="Lavender Bud">
+                          <span>Lavender</span>
+                        </button>
+                        <button type="button" class="pb-color-opt" data-bud="pink">
+                          <img src="assets/icons/bud-pink.png" alt="Pink Bud">
+                          <span>Pink</span>
+                        </button>
+                        <button type="button" class="pb-color-opt" data-bud="butter">
+                          <img src="assets/icons/bud-butter.png" alt="Butter Bud">
+                          <span>Butter</span>
+                        </button>
+                        <button type="button" class="pb-color-opt" data-bud="coral">
+                          <img src="assets/icons/bud-coral.png" alt="Coral Bud">
+                          <span>Coral</span>
+                        </button>
+                      </div>
+
+                      <div class="pb-forever-bar">
+                        <span>Tap any color to sync live</span>
+                        <strong>v3.0</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Prototype Screen Mode (Compati v2 editorial deck) -->
+                  <div class="compati-sim is-hidden" id="compati-sim" aria-label="Interactive Compati v2 editorial preview">
+                    <div class="cp-statusbar">
+                      <span>9:41</span>
+                      <span class="cp-v2-pill">v2 Deck · 13 Cards</span>
+                    </div>
+
+                    <!-- Tab 0: Score + 4-Signal Breakdown -->
+                    <div class="cp-view" id="cp-view-score">
+                      <div class="cp-card">
+                        <div class="cp-hero cp-hero-warm">
+                          <span class="cp-eyebrow">SAME WAVELENGTH</span>
+                          <div class="cp-score">86%</div>
+                          <p class="cp-sub">Anchored by R&amp;B/Soul and Alternative.</p>
+                        </div>
+                        <div class="cp-card-body">
+                          <div class="cp-stat-pair">
+                            <div class="cp-stat-box">
+                              <strong>47</strong>
+                              <span>shared artists</span>
+                            </div>
+                            <div class="cp-stat-box">
+                              <strong>164</strong>
+                              <span>shared songs</span>
+                            </div>
+                          </div>
+                          <div class="cp-mini-eyebrow">HOW IT SCORED</div>
+                          <div class="cp-signals">
+                            <div><strong>81%</strong><span>Artists</span></div>
+                            <div><strong>68%</strong><span>Tracks</span></div>
+                            <div><strong>92%</strong><span>Genres</span></div>
+                            <div><strong>88%</strong><span>Era</span></div>
+                          </div>
+                          <button type="button" class="cp-song-row" id="cp-preview-btn" aria-pressed="false">
+                            <span class="cp-play-dot" id="cp-play-icon">&#9654;</span>
+                            <span class="cp-song-copy">
+                              <strong>Nights</strong>
+                              <span>Frank Ocean · Your Song</span>
+                            </span>
+                            <span class="cp-preview-tag" id="cp-preview-tag">30s</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Tab 1: Gemini Liner Notes -->
+                    <div class="cp-view is-hidden" id="cp-view-liner">
+                      <div class="cp-card cp-liner-card">
+                        <div class="cp-liner-top">
+                          <span class="cp-eyebrow-dark">LINER NOTES</span>
+                          <span class="cp-side-tag">SIDE A · 86%</span>
+                        </div>
+                        <h4 class="cp-liner-title">Velvet Frequencies</h4>
+                        <div class="cp-gold-rule"></div>
+                        <p class="cp-liner-body">
+                          Chris and Maya orbit the same late-night constellation of R&amp;B/Soul and Alternative, anchored by Frank Ocean's Blonde era and an uncanny 2016 overlap. Since spring, Maya quietly adopted Fred again.. and Khruangbin straight out of Chris's rotation, pulling your score up seven points.
+                        </p>
+                        <div class="cp-liner-foot">
+                          <span>Chris &amp; Maya</span>
+                          <span class="cp-ai-badge">&#10022; Compati AI</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Tab 2: Solo Music DNA -->
+                    <div class="cp-view is-hidden" id="cp-view-dna">
+                      <div class="cp-card">
+                        <div class="cp-hero cp-hero-forest">
+                          <span class="cp-eyebrow">SOLO MUSIC DNA</span>
+                          <div class="cp-dna-title">The Late-Night Curator</div>
+                          <p class="cp-sub">Peak Decade: 2010s · 2,418 songs</p>
+                        </div>
+                        <div class="cp-card-body">
+                          <div class="cp-mini-eyebrow">TASTE FINGERPRINT</div>
+                          <div class="cp-bars">
+                            <div class="cp-bar-row"><span>Alternative</span><div class="cp-bar"><i style="width:88%"></i></div><strong>34%</strong></div>
+                            <div class="cp-bar-row"><span>R&amp;B / Soul</span><div class="cp-bar"><i style="width:74%"></i></div><strong>28%</strong></div>
+                            <div class="cp-bar-row"><span>Electronic</span><div class="cp-bar"><i style="width:58%"></i></div><strong>22%</strong></div>
+                            <div class="cp-bar-row"><span>Indie Pop</span><div class="cp-bar"><i style="width:42%"></i></div><strong>16%</strong></div>
+                          </div>
+                          <div class="cp-gem-pill">
+                            <span>Obscure Gem</span>
+                            <strong>Parcels · 24 plays</strong>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Tab 3: Shared Mixtape -->
+                    <div class="cp-view is-hidden" id="cp-view-mixtape">
+                      <div class="cp-card">
+                        <div class="cp-hero cp-hero-midnight">
+                          <span class="cp-eyebrow">YOUR MIXTAPE</span>
+                          <div class="cp-dna-title">Chris &amp; Maya · Dec 2026</div>
+                          <p class="cp-sub">Shared favorites &amp; gifts</p>
+                        </div>
+                        <div class="cp-card-body">
+                          <div class="cp-track-list">
+                            <div class="cp-track"><div><strong>Nights</strong><span>Frank Ocean</span></div><em>Shared</em></div>
+                            <div class="cp-track"><div><strong>Delilah</strong><span>Fred again..</span></div><em>Shared</em></div>
+                            <div class="cp-track"><div><strong>Lush</strong><span>Four Tet</span></div><em>Your gift</em></div>
+                            <div class="cp-track"><div><strong>Why Don't You</strong><span>Cleo Sol</span></div><em>Maya's gift</em></div>
+                          </div>
+                          <button type="button" class="cp-save-btn" id="cp-save-mixtape-btn">
+                            + Save Mixtape to Apple Music
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Prototype Screen Mode (OurStops v3 live preview) -->
+                  <div class="ourstops-sim is-hidden" id="ourstops-sim" aria-label="Interactive OurStops v3 preview">
+                    <div class="os-statusbar">
+                      <span>9:41</span>
+                      <span class="os-pill">v3.0 Preview</span>
+                    </div>
+
+                    <div class="os-header">
+                      <span class="os-kicker">OURSTOPS LIVE TRAIL</span>
+                      <div class="os-title">Saturday in the Village</div>
+                      <div class="os-progress">
+                        <span class="os-dot is-done"></span>
+                        <span class="os-line is-done"></span>
+                        <span class="os-dot is-current"></span>
+                        <span class="os-line"></span>
+                        <span class="os-dot"></span>
+                        <span class="os-step-label">Stop 2 of 3</span>
+                      </div>
+                    </div>
+
+                    <!-- Stylized SVG Route Card -->
+                    <div class="os-map-card">
+                      <svg class="os-map-svg" viewBox="0 0 260 112" fill="none" aria-hidden="true">
+                        <rect width="260" height="112" rx="14" fill="#F8EDE0"/>
+                        <path d="M0 32H260M0 74H260M54 0V112M138 0V112M206 0V112" stroke="#E8D8C4" stroke-width="1.2"/>
+                        <path d="M22 92C68 88 86 58 128 52C168 46 196 36 232 24" stroke="#E8533A" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="6 6"/>
+                        <circle cx="26" cy="91" r="6" fill="#2D6A4F" stroke="#FFF" stroke-width="2"/>
+                        <circle cx="132" cy="51" r="14" fill="rgba(232,83,58,0.18)"/>
+                        <circle cx="132" cy="51" r="6.5" fill="#E8533A" stroke="#FFF" stroke-width="2.2"/>
+                        <circle cx="232" cy="24" r="5.5" fill="#F5A623" stroke="#FFF" stroke-width="2"/>
+                      </svg>
+                      <div class="os-radar-bar">
+                        <span class="os-radar-label">GPS Proximity</span>
+                        <span class="os-radar-badge" id="os-radar-status">Arrived · 12 ft</span>
+                      </div>
+                    </div>
+
+                    <!-- Interactive Wax-Seal Reveal Card -->
+                    <button type="button" class="os-reveal-card" id="os-reveal-btn" aria-pressed="false">
+                      <div class="os-sealed-state" id="os-sealed-state">
+                        <div class="os-wax-seal" aria-hidden="true">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+                        </div>
+                        <div class="os-seal-title">Stop 2 Unlocked</div>
+                        <div class="os-seal-hint">Tap wax seal to open surprise</div>
+                      </div>
+
+                      <div class="os-unlocked-state" id="os-unlocked-state" aria-hidden="true">
+                        <div class="os-polaroid">
+                          <div class="os-polaroid-art">
+                            <span class="os-pin-chip">Washington Sq Arch</span>
+                            <div class="os-wave" aria-hidden="true">
+                              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                          </div>
+                          <p class="os-note">"Two coffees, pouring rain, best detour of the year. Voice memo attached."</p>
+                        </div>
+                        <span class="os-reset-hint">Tap again to reseal</span>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Screen Switcher Pills -->
+              <div class="screen-tabs" id="screen-tabs" aria-label="Switch app screenshots"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Full Collection Grid (All 8 Apps Visible at Once) -->
+    <section class="collection-section" id="collection">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="mono-label">CATALOG 01 THROUGH 08</p>
+            <h2 class="section-title">The Complete App Collection</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter apps by release status">
+            <button type="button" class="filter-pill is-active" data-filter="all">All 8</button>
+            <button type="button" class="filter-pill" data-filter="live">Live on App Store (5)</button>
+            <button type="button" class="filter-pill" data-filter="soon">Coming Soon (3)</button>
+          </div>
+        </div>
+
+        <div class="collection-grid" id="collection-grid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Career Experience (Compact Swiss Engineering Ledger) -->
+    <section class="experience-section" id="experience">
+      <div class="container experience-layout">
+        <aside class="experience-intro">
+          <p class="mono-label">THE DAY JOB · 10 YEARS IN PRODUCTION</p>
+          <h2 class="section-title">Systems that stay up, teams that move fast.</h2>
+          <p class="experience-summary">
+            Alongside my independent apps, I've spent a decade owning distributed event-driven backends, API architecture, and full-stack platforms across healthcare, insurance, and enterprise software.
+          </p>
+
+          <div class="stack-ledger">
+            <div class="stack-row">
+              <span class="stack-cat">Languages &amp; UI</span>
+              <span class="stack-vals">TypeScript, Swift, Java, Dart, SQL, NestJS, Node.js, Angular, SwiftUI, Flutter</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-cat">Data &amp; Cloud</span>
+              <span class="stack-vals">Apache Kafka, PostgreSQL, Redis, AWS (Lambda, S3), Cloudflare Workers, Fly.io, Docker, CI/CD</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-cat">AI &amp; Agentic</span>
+              <span class="stack-vals">Gemini (Vertex AI), Claude, OpenAI, Apple FoundationModels, ElevenLabs, Multi-pass LLM Pipelines</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-cat">Education</span>
+              <span class="stack-vals">B.S. Computer Science, Stony Brook University</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="ledger-list" id="ledger-list">
+          <!-- Role 1 -->
+          <article class="ledger-item is-open">
+            <button type="button" class="ledger-trigger" aria-expanded="true">
+              <div class="ledger-main">
+                <div class="ledger-company-row">
+                  <h3 class="ledger-company">Thalamus</h3>
+                  <span class="ledger-dates">Dec 2025 - Present</span>
+                </div>
+                <p class="ledger-role">Senior Software Engineer</p>
+                <p class="ledger-tl">Leading PDF ingestion pipelines, AAMC Kafka integrations, and full-stack architecture for residency platforms nationwide.</p>
+              </div>
+              <span class="ledger-toggle-icon" aria-hidden="true"></span>
+            </button>
+            <div class="ledger-body">
+              <ul class="ledger-bullets">
+                <li>Lead architecture of a secure PDF ingestion pipeline: authenticated S3 uploads, Kafka notifications triggering data-team parsing, and a consumer surfacing real-time job status.</li>
+                <li>Build and maintain Gateway, a fault-tolerant NestJS integration service with AAMC handling asynchronous callbacks, retries, and replay over Kafka.</li>
+                <li>Lead full-stack development of Hippocampus (Angular and NestJS) and API design for Cerebellum's data warehouse analytics dashboards.</li>
+                <li>Built org-wide CI/CD pipeline templates (lint, unit, Playwright E2E, Docker), published an internal NestJS PostHog package, and own final technical decisions for a 4-engineer team.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 2 -->
+          <article class="ledger-item">
+            <button type="button" class="ledger-trigger" aria-expanded="false">
+              <div class="ledger-main">
+                <div class="ledger-company-row">
+                  <h3 class="ledger-company">MassMutual / Haven Technologies</h3>
+                  <span class="ledger-dates">Jun 2019 - Oct 2025</span>
+                </div>
+                <p class="ledger-role">Senior Software Engineer &amp; Tech Lead</p>
+                <p class="ledger-tl">Built Kafka carrier data gateways on AWS Lambda, digitized life insurance end to end, and served as Tech Lead for 2 years.</p>
+              </div>
+              <span class="ledger-toggle-icon" aria-hidden="true"></span>
+            </button>
+            <div class="ledger-body">
+              <ul class="ledger-bullets">
+                <li>Built core components of a Kafka data gateway ingesting carrier data with a JSONata transformation layer and custom schema-mapping tool on AWS Lambda, allowing new carriers without pipeline rewrites.</li>
+                <li>Tech Lead for the final 2 years: set technical direction, mentored engineers, introduced structured production observability, and delivered a major platform initiative 3 weeks ahead of schedule.</li>
+                <li>Owned end-to-end architecture digitizing GraceKennedy's paper life insurance business, covering UI, REST APIs, caching, and DocuSign e-signature workflows.</li>
+                <li>Authored an internal reactive Angular forms library generating validated production forms from config schemas, adopted across engineering teams.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Role 3 -->
+          <article class="ledger-item">
+            <button type="button" class="ledger-trigger" aria-expanded="false">
+              <div class="ledger-main">
+                <div class="ledger-company-row">
+                  <h3 class="ledger-company">Netsmart Technologies</h3>
+                  <span class="ledger-dates">Aug 2016 - Jun 2019</span>
+                </div>
+                <p class="ledger-role">Software Engineer, promoted to Senior Software Engineer</p>
+                <p class="ledger-tl">Redesigned clinical batch syncs into real-time cached APIs and built full-stack Order Entry workflows in Java.</p>
+              </div>
+              <span class="ledger-toggle-icon" aria-hidden="true"></span>
+            </button>
+            <div class="ledger-body">
+              <ul class="ledger-bullets">
+                <li>Redesigned a scheduled batch sync into real-time API ingestion with caching, eliminating recurring latency so clinicians always saw current patient records.</li>
+                <li>Built full-stack features for the clinical Order Entry system in Java and InterSystems Cach&eacute;, earning promotion to Senior Software Engineer.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dark Architectural Contact Footer -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-lead">
+          <p class="mono-label footer-kicker">GET IN TOUCH</p>
+          <h2 class="footer-heading">Always shipping something new.</h2>
+          <p class="footer-sub">
+            Want to talk apps, collaborate on a product, or chat engineering roles? Drop a note directly.
+          </p>
+        </div>
+
+        <div class="footer-actions">
+          <button type="button" class="footer-btn footer-btn-primary" id="copy-email-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copy-email-label">chrisvaneron@gmail.com</span>
+          </button>
+
+          <div class="footer-links-row">
+            <a class="footer-btn" href="mailto:chrisvaneron@gmail.com">
+              Email Directly
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a class="footer-btn" href="https://www.linkedin.com/in/christopher-vaneron" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a class="footer-btn" href="https://github.com/chrisvaneron" target="_blank" rel="noopener noreferrer">
+              GitHub
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="colophon">&copy; 2026 Christopher VanEron · New York, NY · Hand-crafted static site</p>
+        <div class="palette-dots" id="footer-dots" aria-label="Quick jump to apps"></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Subtle Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
