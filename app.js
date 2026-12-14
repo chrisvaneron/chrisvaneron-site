@@ -96,7 +96,7 @@ const APPS = [
     featured: false,
     platforms: ['iOS', 'iPadOS'],
     icon: 'assets/icons/muuz.png',
-    frameMode: 'duo',
+    frameMode: 'phone',
     accent: '#FF4F79',
     cardBg: '#270A15',
     cardBg2: '#090609',
