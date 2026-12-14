@@ -122,7 +122,7 @@ const APPS = [
       { label: 'Recap', src: 'assets/screens/muuz-4.jpg', alt: 'Muuz session recap and playlist export' }
     ],
     links: [
-      { label: 'App Store', url: 'https://apps.apple.com/us/app/muuz/id6479904253', primary: true, icon: 'apple' }
+      { label: 'App Store', url: 'https://apps.apple.com/us/app/muuz/id6503652869', primary: true, icon: 'apple' }
     ]
   },
   {
@@ -161,7 +161,7 @@ const APPS = [
       { label: 'Timeline Order', src: 'assets/screens/ptp-3.jpg', alt: 'Place That Pic four-photo chronological timeline mode' }
     ],
     links: [
-      { label: 'App Store', url: 'https://apps.apple.com/us/app/place-that-pic/id6738505504', primary: true, icon: 'apple' }
+      { label: 'App Store', url: 'https://apps.apple.com/us/app/place-that-pic/id6755272720', primary: true, icon: 'apple' }
     ]
   },
   {
