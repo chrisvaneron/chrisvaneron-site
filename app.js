@@ -24,7 +24,7 @@ const APPS = [
     pitch: 'Drop camera-roll moments into a private Circle and wake up to one memory rebuilt in 60+ curated art styles.',
     description: 'Turns personal photos into a daily creative ritual. Drop favorites into a private Circle with up to 6 people and wake up every morning to one memory reimagined as a collectible toy box, snow globe, wool plush, or retro VHS cover.',
     highlights: [
-      { label: '60+ Curated Style Packs', text: '12 tactile collections spanning Toys & Keepsakes, Tiny Worlds, Handmade Craft, Retro, and Anime.' },
+      { label: '60+ Curated Style Packs', text: '12 themed collections spanning Toys & Keepsakes, Tiny Worlds, Handmade Craft, Retro, and Anime.' },
       { label: 'Keepsake Studio & 3D Depth', text: 'Turn doses into 3D Depth Parallax layers, museum prints, wallpapers, transparent PNG stickers, or 24-hour Safari gift links.' },
       { label: 'Private by Design', text: 'Private Circles only with no public feeds, no algorithms, and 1-tap Director Twist remixes.' }
     ],
@@ -185,7 +185,7 @@ const APPS = [
     description: 'Acts like a real deck of cards with flick physics, hold-to-lift stacks, poker chips, 3D dice, and synthesized tabletop audio. Sync offline on airplanes with nearby iPhones, play over SharePlay, or cast a redacted table to playpocketdeck.com.',
     highlights: [
       { label: '4 Seamless Play Modes', text: 'Flat Table, offline multi-phone Split-View, Hand-Only FaceTime SharePlay, and live TV/browser mirror.' },
-      { label: 'Tactile Physics & Audio', text: '120fps SpriteKit flicks, procedural riffle shuffles, chip clinks, Core Haptics, and 6 table felt themes.' },
+      { label: 'Real Physics & Audio', text: '120fps SpriteKit flicks, procedural riffle shuffles, chip clinks, Core Haptics, and 6 table felt themes.' },
       { label: 'One-Tap Game Presets', text: '4-Card & 6-Card Golf with instant auto-scorer, Hold\'em, Gin Rummy, Crazy Eights, and Kings Cup.' }
     ],
     arch: {
@@ -303,10 +303,10 @@ const APPS = [
     cardBg2: '#160B08',
     cardGlow: 'rgba(232, 83, 58, 0.36)',
     tagline: 'Places made personal. Moments made yours.',
-    pitch: 'Design real-world, GPS-unlocked surprise trails with 6 tactile reveals, hot/cold haptic radar, and Gemini memory-trail authoring.',
+    pitch: 'Design real-world, GPS-unlocked surprise trails with 6 interactive reveals, hot/cold haptic radar, and Gemini memory-trail authoring.',
     description: 'Plan a date, anniversary, or city scavenger hunt where every stop\'s photos, voice memos, and letters stay locked until your recipient physically arrives. Currently polishing a brand-new v3.0 release with TestFlight open now.',
     highlights: [
-      { label: '6 Tactile Unlocks', text: 'Metallic foil scratch-off, wax-sealed letter, shake-to-develop Polaroid, photo jigsaw, typewriter, and curtains.' },
+      { label: '6 Interactive Unlocks', text: 'Metallic foil scratch-off, wax-sealed letter, shake-to-develop Polaroid, photo jigsaw, typewriter, and curtains.' },
       { label: '3 Discovery Modes', text: 'Guided Google Routes map, Hot/Cold Haptic Radar compass, or Stumble-Upon Surprise with Live Companion.' },
       { label: 'Gemini Trail Authoring', text: 'Draft a full Google Maps trail from one sentence or turn past trip photo EXIF GPS data into a nostalgic route.' }
     ],
