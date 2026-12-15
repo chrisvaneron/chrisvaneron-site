@@ -252,8 +252,8 @@ const APPS = [
     name: 'Up-Set',
     shortName: 'Up-Set',
     category: 'On-Device AI Gym Log',
-    status: 'soon',
-    statusLabel: 'App Store Soon',
+    status: 'live',
+    statusLabel: 'Live on App Store',
     featured: false,
     platforms: ['iOS', 'iPadOS', 'HealthKit'],
     icon: 'assets/icons/upset.png',
@@ -282,8 +282,8 @@ const APPS = [
       { label: 'Progress', src: 'assets/screens/upset-3.jpg', alt: 'Up-Set progress dashboard and 7-day muscle sets chart' }
     ],
     links: [
-      { label: 'App Store Review Pending', pending: true },
-      { label: 'Preview Site', url: 'https://chrisvaneron.github.io/upset-site/', primary: true, icon: 'external' }
+      { label: 'App Store', url: 'https://apps.apple.com/us/app/up-set/id6759629099', primary: true, icon: 'apple' },
+      { label: 'Website', url: 'https://chrisvaneron.github.io/upset-site/', icon: 'external' }
     ]
   },
   {
