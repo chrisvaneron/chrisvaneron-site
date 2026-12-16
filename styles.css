@@ -467,9 +467,9 @@ body {
 }
 
 .cartridge-name {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3149,7 +3149,7 @@ body {
   }
 
   .cartridge-key {
-    min-width: 88px;
+    min-width: 100px;
     scroll-snap-align: start;
   }
 
