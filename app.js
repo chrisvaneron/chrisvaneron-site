@@ -970,6 +970,13 @@ if (window.matchMedia('(pointer: fine)').matches) {
 document.getElementById('btn-prev').addEventListener('click', () => selectApp(activeIndex - 1));
 document.getElementById('btn-next').addEventListener('click', () => selectApp(activeIndex + 1));
 
+const heroCluster = document.getElementById('hero-icon-cluster');
+if (heroCluster) {
+  heroCluster.addEventListener('click', () => {
+    selectApp(activeIndex + 1);
+  });
+}
+
 document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;

@@ -244,22 +244,63 @@ body {
   transform: rotate(45deg);
 }
 
-.hero h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2.55rem, 4.55vw, 4.15rem);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
+.hero h1,
+.hero-title {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 4.3vw, 3.85rem);
+  line-height: 1.05;
+  letter-spacing: -0.042em;
   color: var(--ink);
 }
 
-.hero h1 em {
-  font-style: italic;
-  background: linear-gradient(120deg, #134E3A 0%, #B87424 55%, #C83E2B 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  padding-right: 4px;
+.hero-inline-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.22em;
+}
+
+.hero-icon-cluster {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 16px;
+  background: var(--paper-elevated);
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 6px 18px rgba(20, 18, 16, 0.08);
+  cursor: pointer;
+  vertical-align: middle;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.2s;
+}
+
+.hero-icon-cluster:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  box-shadow: 0 12px 26px rgba(20, 18, 16, 0.14);
+}
+
+.hero-icon-cluster img {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 2px solid var(--paper-elevated);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+  margin-left: -10px;
+  transition: margin-left 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+}
+
+.hero-icon-cluster img:first-child {
+  margin-left: 0;
+}
+
+.hero-icon-cluster:hover img {
+  margin-left: -3px;
+}
+
+.hero-icon-cluster:hover img:first-child {
+  margin-left: 0;
 }
 
 .hero-aside {
@@ -291,8 +332,10 @@ body {
 }
 
 .metric-num {
-  font-family: var(--serif);
-  font-size: 1.85rem;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1.65rem;
+  letter-spacing: -0.04em;
   line-height: 1;
   color: var(--ink);
 }
