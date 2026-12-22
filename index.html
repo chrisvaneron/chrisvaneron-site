@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chris VanEron | Independent App Studio &amp; Senior Software Engineer</title>
-  <meta name="description" content="Portfolio of Christopher VanEron, a New York Senior Software Engineer and independent app maker behind AI Daily Dose, PostBud, Muuz, Place That Pic, Pocket Deck, Compati, Up-Set, and OurStops.">
+  <meta name="description" content="Portfolio of Christopher VanEron, a New York Senior Software Engineer and independent app maker behind AI Daily Dose, PostBud, Muuz, Place That Pic, Pocket Deck, Compati, Up-Set, OurStops, and Pass the Aux.">
   <link rel="canonical" href="https://chrisvaneron.com/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chrisvaneron.com/">
   <meta property="og:title" content="Chris VanEron | Distributed Systems by Day, Indie Apps by Night">
-  <meta property="og:description" content="Explore 8 independent iOS and cross-platform apps alongside 10 years of distributed systems engineering.">
+  <meta property="og:description" content="Explore 9 independent iOS and cross-platform apps alongside 10 years of distributed systems engineering.">
   <meta property="og:image" content="https://chrisvaneron.com/assets/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -52,7 +52,7 @@
 
       <nav class="nav-links" aria-label="Primary navigation">
         <a href="#stage">Stage</a>
-        <a href="#collection">All 8 Apps</a>
+        <a href="#collection">All 9 Apps</a>
         <a href="#experience">Career</a>
         <a href="#contact" class="nav-cta">Say Hello</a>
       </nav>
@@ -80,11 +80,11 @@
           </p>
           <div class="hero-metrics" aria-label="Portfolio summary">
             <div class="metric">
-              <span class="metric-num">08</span>
+              <span class="metric-num">09</span>
               <span class="metric-label">Apps Built</span>
             </div>
             <div class="metric">
-              <span class="metric-num">06</span>
+              <span class="metric-num">07</span>
               <span class="metric-label">Live on Store</span>
             </div>
             <div class="metric">
@@ -108,13 +108,13 @@
           <div class="dock-header">
             <div class="dock-title-group">
               <span class="mono-label">SELECT AN APP TO TRANSFORM THE STAGE</span>
-              <span class="dock-kbd-hint">Keys <kbd>1</kbd>-<kbd>8</kbd> or <kbd>&larr;</kbd> <kbd>&rarr;</kbd></span>
+              <span class="dock-kbd-hint">Keys <kbd>1</kbd>-<kbd>9</kbd> or <kbd>&larr;</kbd> <kbd>&rarr;</kbd></span>
             </div>
             <div class="dock-transport" aria-label="App navigation controls">
               <button type="button" class="transport-btn" id="btn-prev" aria-label="Previous app">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
               </button>
-              <span class="transport-counter" id="stage-counter">01 / 08</span>
+              <span class="transport-counter" id="stage-counter">01 / 09</span>
               <button type="button" class="transport-btn" id="btn-next" aria-label="Next app">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
               </button>
@@ -424,6 +424,84 @@
                     </div>
                   </div>
 
+                  <!-- Interactive Prototype Screen Mode (Pass the Aux live preview) -->
+                  <div class="aux-sim is-hidden" id="aux-sim" aria-label="Interactive Pass the Aux preview">
+                    <div class="aux-statusbar">
+                      <span>9:41</span>
+                      <span class="aux-room-pill">ROOM AUX7</span>
+                    </div>
+
+                    <!-- Tab 0: Live Blind Reveal -->
+                    <div class="aux-view" id="aux-view-reveal">
+                      <div class="aux-top-tags">
+                        <span class="aux-blind-tag">BLIND ROUND</span>
+                        <span class="aux-track-num">Track 2 of 4</span>
+                      </div>
+                      <p class="aux-prompt">"Song that instantly fixes a bad mood"</p>
+
+                      <div class="aux-stage-card">
+                        <div class="aux-vinyl-wrap">
+                          <div class="aux-vinyl" aria-hidden="true">
+                            <div class="aux-vinyl-core">
+                              <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="aux-now-title">Electric Feel</div>
+                        <div class="aux-now-artist">MGMT · Submitter hidden</div>
+                        <div class="aux-bar-track"><div class="aux-bar-fill"></div></div>
+                      </div>
+
+                      <div class="aux-react-row" role="group" aria-label="Live emoji reactions">
+                        <button type="button" class="aux-react-btn" data-emoji="fire">
+                          <span>&#128293;</span><em class="aux-count">4</em>
+                        </button>
+                        <button type="button" class="aux-react-btn" data-emoji="crown">
+                          <span>&#128081;</span><em class="aux-count">2</em>
+                        </button>
+                        <button type="button" class="aux-react-btn" data-emoji="vibe">
+                          <span>&#127911;</span><em class="aux-count">3</em>
+                        </button>
+                        <button type="button" class="aux-react-btn" data-emoji="skip">
+                          <span>&#128128;</span><em class="aux-count">1</em>
+                        </button>
+                      </div>
+                      <div class="aux-foot-hint" id="aux-react-hint">Tap an emoji to react live</div>
+                    </div>
+
+                    <!-- Tab 1: Lobby & Game Modes -->
+                    <div class="aux-view is-hidden" id="aux-view-lobby">
+                      <div class="aux-code-card">
+                        <div class="aux-top-tags">
+                          <span class="aux-blind-tag">4-LETTER ROOM</span>
+                          <span class="aux-wifi-tag">Wi-Fi + TV Cast</span>
+                        </div>
+                        <div class="aux-big-code">AUX7</div>
+                        <div class="aux-players-row">
+                          <span>Chris</span>
+                          <span>Maya</span>
+                          <span>Alex</span>
+                          <span>+ Web</span>
+                        </div>
+                      </div>
+
+                      <div class="aux-mode-pills" role="group" aria-label="Game modes">
+                        <button type="button" class="aux-mode-btn is-active" data-aux-mode="battle">Aux Battle</button>
+                        <button type="button" class="aux-mode-btn" data-aux-mode="impostor">Impostor</button>
+                        <button type="button" class="aux-mode-btn" data-aux-mode="roulette">Roulette</button>
+                      </div>
+
+                      <div class="aux-mode-desc" id="aux-mode-desc">
+                        <strong>3+ Group Battle:</strong> Blind rounds, live voting, sudden-death tiebreakers, winner perks, and Rotating Crown.
+                      </div>
+
+                      <div class="aux-foot-bar">
+                        <span>Zero accounts · No sub</span>
+                        <strong>playpasstheaux.com</strong>
+                      </div>
+                    </div>
+                  </div>
+
                   <!-- Interactive Prototype Screen Mode (OurStops v3 live preview) -->
                   <div class="ourstops-sim is-hidden" id="ourstops-sim" aria-label="Interactive OurStops v3 preview">
                     <div class="os-statusbar">
@@ -501,13 +579,13 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="mono-label">CATALOG 01 THROUGH 08</p>
+            <p class="mono-label">CATALOG 01 THROUGH 09</p>
             <h2 class="section-title">The Complete App Collection</h2>
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filter apps by release status">
-            <button type="button" class="filter-pill is-active" data-filter="all">All 8</button>
-            <button type="button" class="filter-pill" data-filter="live">Live on App Store (6)</button>
+            <button type="button" class="filter-pill is-active" data-filter="all">All 9</button>
+            <button type="button" class="filter-pill" data-filter="live">Live on App Store (7)</button>
             <button type="button" class="filter-pill" data-filter="soon">Coming Soon (2)</button>
           </div>
         </div>

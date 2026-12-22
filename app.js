@@ -12,7 +12,7 @@ const APPS = [
     category: 'Photo Art & Keepsakes',
     status: 'live',
     statusLabel: 'Live on App Store',
-    featured: true,
+    featured: false,
     platforms: ['iOS', 'iPadOS', 'Android'],
     icon: 'assets/icons/aidd.png',
     frameMode: 'phone',
@@ -53,7 +53,7 @@ const APPS = [
     category: 'On-Device Video Editor',
     status: 'live',
     statusLabel: 'Live on App Store',
-    featured: true,
+    featured: false,
     platforms: ['iOS 26', 'iPadOS', '100% On-Device'],
     icon: 'assets/icons/postbud.png',
     frameMode: 'postbud3',
@@ -324,6 +324,45 @@ const APPS = [
       { label: 'ourstops.app', url: 'https://ourstops.app', icon: 'external' },
       { label: 'App Store Soon', pending: true }
     ]
+  },
+  {
+    id: 'passtheaux',
+    num: '09',
+    name: 'Pass the Aux',
+    shortName: 'Pass the Aux',
+    category: 'Social Music Game',
+    status: 'live',
+    statusLabel: 'Live on App Store',
+    featured: false,
+    platforms: ['iOS', 'iPadOS', 'Web & TV Cast'],
+    icon: 'assets/icons/passtheaux.png',
+    frameMode: 'passtheaux',
+    accent: '#C8FF2E',
+    cardBg: '#0E1C16',
+    cardBg2: '#050809',
+    cardGlow: 'rgba(200, 255, 46, 0.34)',
+    tagline: 'Zero accounts. One private room. Battle for the aux.',
+    pitch: 'Social music game for friends and couples: chill 1v1, 3+ Group Aux Battle, Aux Impostor, and Who Dropped This? Roulette with live Web and TV Cast sync.',
+    description: 'Drop into a 4-letter room with zero sign-up and no music subscription required. Whisper-preview songs secretly through your iPhone earpiece, spin tracks back-to-back with live emoji reactions, cast to any TV, and let friends join straight from a browser.',
+    highlights: [
+      { label: '4 Adaptive Game Modes', text: 'Chill 1v1, 3+ Group Aux Battle (blind rounds, voting, sudden-death tiebreakers, winner perks), Aux Impostor, and Roulette.' },
+      { label: 'Private Earpiece Preview & Live Cast', text: 'Whisper-preview picks through your iPhone earpiece so nobody nearby hears, then cast reveals to Google Cast or any TV browser.' },
+      { label: 'Cross-Platform Rooms', text: 'Friends without the iOS app join the same 4-letter room at playpasstheaux.com with synced audio playback and Live Activities.' }
+    ],
+    arch: {
+      client: 'Native SwiftUI + AVPlayer synced playback, Google Cast SDK, AirPlay external display, Bonjour Wi-Fi room discovery, Live Activities, and React/Vite web + TV Host SPA.',
+      backend: 'Single Cloudflare Worker + SQLite Hibernating WebSocket Durable Object (AuxRoom) with server-side secret stripping, alarm() phase timers, and 3-tier Apple Music ES256 JWT / iTunes proxy.',
+      highlight: 'Every state broadcast carries serverNow and playbackStartedAt anchors so late-joining TVs and phones seek to the exact same second with zero drift.'
+    },
+    stack: ['SwiftUI', 'Cloudflare Workers', 'Durable Objects', 'Google Cast', 'ActivityKit', 'React / Vite'],
+    screens: [
+      { label: 'Live Reveal', auxTab: 'reveal' },
+      { label: 'Lobby & Modes', auxTab: 'lobby' }
+    ],
+    links: [
+      { label: 'App Store', url: 'https://apps.apple.com/app/id6849969461', primary: true, icon: 'apple' },
+      { label: 'playpasstheaux.com', url: 'https://playpasstheaux.com', icon: 'external' }
+    ]
   }
 ];
 
@@ -356,6 +395,7 @@ const imageWrapEl = document.getElementById('device-image-wrap');
 const screenImgEl = document.getElementById('stage-screen-img');
 const postbudSimEl = document.getElementById('postbud-sim');
 const compatiSimEl = document.getElementById('compati-sim');
+const auxSimEl = document.getElementById('aux-sim');
 const ourstopsSimEl = document.getElementById('ourstops-sim');
 const screenTabsEl = document.getElementById('screen-tabs');
 const collectionGridEl = document.getElementById('collection-grid');
@@ -456,6 +496,17 @@ function renderCollection() {
           <div class="mini-cp-liner">&#10022; Velvet Frequencies</div>
         </div>
       `;
+    } else if (app.frameMode === 'passtheaux') {
+      previewInner = `
+        <div class="card-aux-art" aria-hidden="true">
+          <div class="mini-aux-top">
+            <span>ROOM AUX7</span>
+            <span>BLIND</span>
+          </div>
+          <div class="mini-aux-disc"><div class="mini-aux-core"></div></div>
+          <span class="mini-aux-pill">Live Web + TV Sync</span>
+        </div>
+      `;
     } else {
       previewInner = `<img class="card-shot" src="${app.screens[0].src}" alt="${app.screens[0].alt}" loading="lazy">`;
     }
@@ -548,7 +599,7 @@ function selectApp(index, updateHash = true) {
     key.setAttribute('aria-selected', String(isActive));
   });
 
-  counterEl.textContent = `${app.num} / 08`;
+  counterEl.textContent = `${app.num} / 09`;
   stageEl.setAttribute('data-app', app.id);
 
   // Sync or clear custom PostBud 3.0 Bud color override
@@ -627,6 +678,7 @@ function selectApp(index, updateHash = true) {
   imageWrapEl.classList.add('is-hidden');
   postbudSimEl.classList.add('is-hidden');
   compatiSimEl.classList.add('is-hidden');
+  auxSimEl.classList.add('is-hidden');
   ourstopsSimEl.classList.add('is-hidden');
 
   if (app.frameMode === 'interactive') {
@@ -640,6 +692,10 @@ function selectApp(index, updateHash = true) {
     compatiSimEl.classList.remove('is-hidden');
     renderScreenTabs(app);
     setCompatiTab(0);
+  } else if (app.frameMode === 'passtheaux') {
+    auxSimEl.classList.remove('is-hidden');
+    renderScreenTabs(app);
+    setAuxTab(0);
   } else {
     imageWrapEl.classList.remove('is-hidden');
     renderScreenTabs(app);
@@ -668,11 +724,27 @@ function renderScreenTabs(app) {
         setPostBudTab(idx);
       } else if (app.frameMode === 'compati2') {
         setCompatiTab(idx);
+      } else if (app.frameMode === 'passtheaux') {
+        setAuxTab(idx);
       } else {
         setScreen(idx, true);
       }
     });
   });
+}
+
+function setAuxTab(idx) {
+  const app = APPS[activeIndex];
+  const target = app.screens[idx];
+  if (!target || !target.auxTab) return;
+  activeScreenIndex = idx;
+
+  screenTabsEl.querySelectorAll('.screen-pill').forEach((pill, i) => {
+    pill.classList.toggle('is-active', i === idx);
+  });
+
+  document.getElementById('aux-view-reveal').classList.toggle('is-hidden', target.auxTab !== 'reveal');
+  document.getElementById('aux-view-lobby').classList.toggle('is-hidden', target.auxTab !== 'lobby');
 }
 
 function setCompatiTab(idx) {
@@ -831,6 +903,36 @@ cpSaveMixtapeBtn.addEventListener('click', () => {
 });
 
 /* ==========================================================================
+   Pass the Aux Live Interactive Controls (Reactions & Game Modes)
+   ========================================================================== */
+const auxReactHint = document.getElementById('aux-react-hint');
+document.querySelectorAll('.aux-react-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const countEl = btn.querySelector('.aux-count');
+    if (countEl) {
+      countEl.textContent = String(Number(countEl.textContent) + 1);
+    }
+    auxReactHint.textContent = 'Reaction broadcast to room & TV!';
+  });
+});
+
+const AUX_MODES = {
+  battle: '<strong>3+ Group Battle:</strong> Blind rounds, live voting, sudden-death tiebreakers, winner perks, and Rotating Crown.',
+  impostor: '<strong>Aux Impostor:</strong> Everyone answers the same prompt except one secret Impostor who gets a twist prompt. Spot who bluffed.',
+  roulette: '<strong>Who Dropped This?:</strong> Tracks spin blind while the crew guesses which friend secretly queued each song.'
+};
+
+const auxModeDesc = document.getElementById('aux-mode-desc');
+document.querySelectorAll('.aux-mode-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.aux-mode-btn').forEach((b) => b.classList.toggle('is-active', b === btn));
+    if (AUX_MODES[btn.dataset.auxMode]) {
+      auxModeDesc.innerHTML = AUX_MODES[btn.dataset.auxMode];
+    }
+  });
+});
+
+/* ==========================================================================
    OurStops Live Interactive Wax Seal
    ========================================================================== */
 const osRevealBtn = document.getElementById('os-reveal-btn');
@@ -872,7 +974,7 @@ document.addEventListener('keydown', (e) => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
 
-  if (e.key >= '1' && e.key <= '8') {
+  if (e.key >= '1' && e.key <= '9') {
     selectApp(Number(e.key) - 1);
   } else if (e.key === 'ArrowRight') {
     selectApp(activeIndex + 1);

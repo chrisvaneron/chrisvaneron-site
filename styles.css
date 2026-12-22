@@ -397,8 +397,8 @@ body {
 
 .cartridge-rail {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 7px;
 }
 
 .cartridge-key {
@@ -467,7 +467,7 @@ body {
 }
 
 .cartridge-name {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: -0.015em;
   white-space: nowrap;
@@ -579,6 +579,15 @@ body {
   --stage-glow-b: rgba(245, 166, 35, 0.24);
 }
 
+.studio-stage[data-app="passtheaux"] {
+  --stage-bg: #0D1814;
+  --stage-bg-2: #06090B;
+  --stage-accent: #C8FF2E;
+  --stage-accent-2: #22E6A6;
+  --stage-glow-a: rgba(200, 255, 46, 0.24);
+  --stage-glow-b: rgba(34, 230, 166, 0.24);
+}
+
 /* Atmospheric glows */
 .stage-glow {
   position: absolute;
@@ -675,6 +684,15 @@ body {
     transparent 1.2px 26px
   );
   mask-image: radial-gradient(circle at 74% 50%, black 0%, transparent 72%);
+}
+
+.studio-stage[data-app="passtheaux"] .stage-pattern {
+  background-image: repeating-radial-gradient(
+    circle at 76% 50%,
+    rgba(200, 255, 46, 0.26) 0 1px,
+    transparent 1px 14px
+  );
+  mask-image: radial-gradient(circle at 76% 50%, black 10%, transparent 66%);
 }
 
 /* Stage grid */
@@ -1069,10 +1087,11 @@ body {
   overflow: hidden;
 }
 
-/* Frame Mode: Interactive Prototype (PostBud 3.0, Compati v2 & OurStops v3) */
+/* Frame Mode: Interactive Prototype (PostBud 3.0, Compati v2, Pass the Aux & OurStops v3) */
 .device-mount[data-frame="interactive"],
 .device-mount[data-frame="postbud3"],
-.device-mount[data-frame="compati2"] {
+.device-mount[data-frame="compati2"],
+.device-mount[data-frame="passtheaux"] {
   width: 278px;
   padding: 10px;
   border-radius: 44px;
@@ -1081,6 +1100,383 @@ body {
     0 28px 60px rgba(0, 0, 0, 0.56),
     0 0 0 1px rgba(255, 255, 255, 0.22),
     inset 0 0 0 2px rgba(0, 0, 0, 0.72);
+}
+
+/* ==========================================================================
+   Pass the Aux Live Interactive iPhone Preview
+   ========================================================================== */
+.aux-sim {
+  border-radius: 34px;
+  background: radial-gradient(circle at 50% 25%, #12221C 0%, #07090C 72%);
+  color: #FFFFFF;
+  padding: 15px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  aspect-ratio: 9 / 19.2;
+  overflow: hidden;
+  position: relative;
+}
+
+.aux-sim.is-hidden {
+  display: none;
+}
+
+.aux-statusbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0 3px;
+}
+
+.aux-room-pill {
+  font-size: 0.57rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(200, 255, 46, 0.14);
+  border: 1px solid rgba(200, 255, 46, 0.34);
+  color: #C8FF2E;
+  font-weight: 700;
+}
+
+.aux-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  animation: fadeSlide 0.24s var(--ease-out);
+}
+
+.aux-view.is-hidden {
+  display: none;
+}
+
+.aux-top-tags {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.aux-blind-tag {
+  font-family: var(--mono);
+  font-size: 0.54rem;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #C8FF2E;
+  color: #07090C;
+  letter-spacing: 0.06em;
+}
+
+.aux-track-num,
+.aux-wifi-tag {
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.aux-prompt {
+  font-family: var(--serif);
+  font-size: 1.24rem;
+  line-height: 1.12;
+  color: #FFFFFF;
+}
+
+.aux-stage-card {
+  flex: 1;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 7px;
+}
+
+.aux-vinyl-wrap {
+  padding: 4px;
+}
+
+.aux-vinyl {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 6px),
+    radial-gradient(circle at center, #14181A 0%, #050708 100%);
+  border: 2.5px solid #C8FF2E;
+  box-shadow: 0 0 26px rgba(200, 255, 46, 0.28), 0 0 40px rgba(34, 230, 166, 0.16);
+  display: grid;
+  place-items: center;
+  animation: auxSpin 9s linear infinite;
+}
+
+@keyframes auxSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.aux-vinyl-core {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C8FF2E 0%, #22E6A6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5px;
+  animation: auxSpin 9s linear infinite reverse;
+}
+
+.aux-vinyl-core span {
+  width: 3px;
+  border-radius: 99px;
+  background: #07090C;
+  animation: waveBar 0.9s ease-in-out infinite alternate;
+}
+
+.aux-vinyl-core span:nth-child(1) { height: 8px; animation-delay: 0s; }
+.aux-vinyl-core span:nth-child(2) { height: 15px; animation-delay: 0.12s; }
+.aux-vinyl-core span:nth-child(3) { height: 20px; animation-delay: 0.24s; }
+.aux-vinyl-core span:nth-child(4) { height: 13px; animation-delay: 0.08s; }
+.aux-vinyl-core span:nth-child(5) { height: 7px; animation-delay: 0.2s; }
+
+.aux-now-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.aux-now-artist {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.aux-bar-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.aux-bar-fill {
+  width: 62%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #C8FF2E, #22E6A6);
+}
+
+.aux-react-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.aux-react-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 4px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.07);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-out), border-color 0.18s, background 0.18s;
+}
+
+.aux-react-btn:hover {
+  border-color: #C8FF2E;
+  background: rgba(200, 255, 46, 0.14);
+}
+
+.aux-react-btn:active {
+  transform: scale(0.92);
+}
+
+.aux-count {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #C8FF2E;
+}
+
+.aux-foot-hint {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Lobby view inside Pass the Aux preview */
+.aux-code-card {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aux-big-code {
+  font-family: var(--mono);
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
+  background: linear-gradient(135deg, #C8FF2E 0%, #22E6A6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.aux-players-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
+.aux-players-row span {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.aux-mode-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.aux-mode-btn {
+  padding: 7px 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--sans);
+  font-size: 0.64rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aux-mode-btn.is-active {
+  background: linear-gradient(135deg, #C8FF2E 0%, #22E6A6 100%);
+  color: #07090C;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.aux-mode-desc {
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.7rem;
+  line-height: 1.44;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.aux-mode-desc strong {
+  color: #C8FF2E;
+}
+
+.aux-foot-bar {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.aux-foot-bar strong {
+  color: #22E6A6;
+}
+
+/* Collection Card mini preview for Pass the Aux */
+.card-aux-art {
+  position: relative;
+  z-index: 1;
+  width: 172px;
+  height: 196px;
+  border-radius: 20px 20px 0 0;
+  background: radial-gradient(circle at 50% 30%, #14261E 0%, #07090C 78%);
+  padding: 10px 10px 0;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(200, 255, 46, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.38s var(--ease-out);
+}
+
+.app-card:hover .card-aux-art {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.mini-aux-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  color: #C8FF2E;
+  font-weight: 700;
+}
+
+.mini-aux-disc {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #14181A 0%, #050708 100%);
+  border: 2px solid #C8FF2E;
+  box-shadow: 0 0 18px rgba(200, 255, 46, 0.3);
+  display: grid;
+  place-items: center;
+}
+
+.mini-aux-core {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C8FF2E, #22E6A6);
+}
+
+.mini-aux-pill {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(200, 255, 46, 0.14);
+  border: 1px solid rgba(200, 255, 46, 0.34);
+  color: #C8FF2E;
 }
 
 /* ==========================================================================
@@ -1975,8 +2371,8 @@ body {
 .card-postbud-art {
   position: relative;
   z-index: 1;
-  width: 200px;
-  height: 222px;
+  width: 172px;
+  height: 196px;
   border-radius: 20px 20px 0 0;
   background: #0A0C10;
   padding: 10px 10px 0;
@@ -3082,7 +3478,7 @@ body {
   }
 
   .cartridge-rail {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .stage-content {
@@ -3165,7 +3561,8 @@ body {
   .device-mount[data-frame="poster"],
   .device-mount[data-frame="interactive"],
   .device-mount[data-frame="postbud3"],
-  .device-mount[data-frame="compati2"] {
+  .device-mount[data-frame="compati2"],
+  .device-mount[data-frame="passtheaux"] {
     width: 244px;
   }
 
