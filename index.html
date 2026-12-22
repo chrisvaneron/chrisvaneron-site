@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=20261222">
+  <link rel="stylesheet" href="styles.css?v=20261222b">
 </head>
 <body>
   <div class="grain-overlay" aria-hidden="true"></div>
@@ -60,48 +60,16 @@
   </header>
 
   <main>
-    <!-- Hero Intro -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-lead">
-          <p class="eyebrow">NEW YORK · STUDIO INDEX 01-09</p>
-          <h1 class="hero-title">
-            Ten years of systems.<br>
-            <span class="hero-inline-row">
-              <span>Nine apps</span>
-              <button type="button" class="hero-icon-cluster" id="hero-icon-cluster" title="Click to cycle through apps" aria-label="Cycle featured app">
-                <img src="assets/icons/aidd.png" alt="" width="34" height="34">
-                <img src="assets/icons/postbud.png" alt="" width="34" height="34">
-                <img src="assets/icons/pocketdeck.png" alt="" width="34" height="34">
-                <img src="assets/icons/passtheaux.png" alt="" width="34" height="34">
-              </button>
-              <span>shipped.</span>
-            </span>
-          </h1>
-        </div>
-
-        <div class="hero-aside">
-          <p class="hero-bio">
-            I'm Chris VanEron, a Senior Software Engineer in New York with 10 years building event-driven backends and full-stack platforms. Outside the day job, I design, engineer, and ship consumer apps from first sketch to App Store.
-          </p>
-          <div class="hero-metrics" aria-label="Portfolio summary">
-            <div class="metric">
-              <span class="metric-num">09</span>
-              <span class="metric-label">Apps Built</span>
-            </div>
-            <div class="metric">
-              <span class="metric-num">07</span>
-              <span class="metric-label">Live on Store</span>
-            </div>
-            <div class="metric">
-              <span class="metric-num">02</span>
-              <span class="metric-label">Launching Soon</span>
-            </div>
-            <div class="metric">
-              <span class="metric-num">10y</span>
-              <span class="metric-label">Prod Systems</span>
-            </div>
-          </div>
+    <!-- Minimal Intro Strip (puts the 9-app Showcase right above the fold) -->
+    <section class="intro-strip" aria-label="Introduction">
+      <div class="container intro-inner">
+        <p class="intro-copy">
+          <strong>Senior Software Engineer in New York</strong> with 10 years building event-driven backends and full-stack platforms. Outside work, I design and ship indie apps from scratch.
+        </p>
+        <div class="intro-stats" aria-label="Portfolio summary">
+          <span class="intro-stat"><strong>09</strong> Apps</span>
+          <span class="intro-stat is-live"><strong>07</strong> Live</span>
+          <span class="intro-stat is-soon"><strong>02</strong> Soon</span>
         </div>
       </div>
     </section>
@@ -749,6 +717,6 @@
   <!-- Subtle Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=20261222"></script>
+  <script src="app.js?v=20261222b"></script>
 </body>
 </html>
