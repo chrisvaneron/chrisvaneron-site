@@ -6,7 +6,7 @@
 const APPS = [
   {
     id: 'aidd',
-    num: '01',
+    num: '1',
     name: 'AI Daily Dose',
     shortName: 'AI Daily Dose',
     category: 'Photo Art & Keepsakes',
@@ -47,7 +47,7 @@ const APPS = [
   },
   {
     id: 'postbud',
-    num: '02',
+    num: '2',
     name: 'PostBud',
     shortName: 'PostBud',
     category: 'On-Device Video Editor',
@@ -87,7 +87,7 @@ const APPS = [
   },
   {
     id: 'muuz',
-    num: '03',
+    num: '3',
     name: 'Muuz',
     shortName: 'Muuz',
     category: 'Music Trivia Game',
@@ -127,7 +127,7 @@ const APPS = [
   },
   {
     id: 'placethatpic',
-    num: '04',
+    num: '4',
     name: 'Place That Pic',
     shortName: 'Place That Pic',
     category: 'Camera Roll Trivia',
@@ -166,7 +166,7 @@ const APPS = [
   },
   {
     id: 'pocketdeck',
-    num: '05',
+    num: '5',
     name: 'Pocket Deck',
     shortName: 'Pocket Deck',
     category: 'Multiplayer Card Table',
@@ -207,7 +207,7 @@ const APPS = [
   },
   {
     id: 'compati',
-    num: '06',
+    num: '6',
     name: 'Compati',
     shortName: 'Compati',
     category: 'Music Compatibility',
@@ -248,7 +248,7 @@ const APPS = [
   },
   {
     id: 'upset',
-    num: '07',
+    num: '7',
     name: 'Up-Set',
     shortName: 'Up-Set',
     category: 'On-Device AI Gym Log',
@@ -288,7 +288,7 @@ const APPS = [
   },
   {
     id: 'ourstops',
-    num: '08',
+    num: '8',
     name: 'OurStops',
     shortName: 'OurStops',
     category: 'GPS Surprise Stories',
@@ -327,7 +327,7 @@ const APPS = [
   },
   {
     id: 'passtheaux',
-    num: '09',
+    num: '9',
     name: 'Pass the Aux',
     shortName: 'Pass the Aux',
     category: 'Social Music Game',
@@ -599,7 +599,7 @@ function selectApp(index, updateHash = true) {
     key.setAttribute('aria-selected', String(isActive));
   });
 
-  counterEl.textContent = `${app.num} / 09`;
+  counterEl.textContent = `${app.num} / 9`;
   stageEl.setAttribute('data-app', app.id);
 
   // Sync or clear custom PostBud 3.0 Bud color override
