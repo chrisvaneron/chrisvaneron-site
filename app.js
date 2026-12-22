@@ -293,7 +293,7 @@ const APPS = [
     shortName: 'OurStops',
     category: 'GPS Surprise Stories',
     status: 'soon',
-    statusLabel: 'v3 Polishing · Soon',
+    statusLabel: 'App Store Soon',
     featured: false,
     platforms: ['iOS', 'Android', 'TestFlight'],
     icon: 'assets/icons/ourstops.png',
